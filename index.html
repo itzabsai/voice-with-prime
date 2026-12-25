@@ -4,101 +4,154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VOICE WITH PRIME</title>
+<title>VOICE WITH PRIME | 2027</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{
- background:#080710;color:white;
- font-family:Arial,sans-serif;
- min-height:100vh;
-}
-header{
- display:flex;justify-content:space-between;
- align-items:center;padding:22px 6%;
- border-bottom:1px solid #292039;
-}
-.logo{font-size:25px;font-weight:bold;color:#a855f7}
-nav a{color:#ddd;text-decoration:none;margin:0 12px}
-.hero{
- padding:100px 8%;display:flex;
- align-items:center;min-height:450px;
- background:radial-gradient(ellipse at 80% 50%,#35105d,transparent 55%);
-}
-.hero h1{font-size:clamp(40px,7vw,76px);line-height:1.1}
-.hero h1 span{color:#a855f7}
-.hero p{color:#c5bfd0;margin:22px 0;font-size:18px}
-button{
- background:#8b35ed;color:white;border:0;
- padding:14px 25px;border-radius:10px;
- font-size:16px;cursor:pointer;
-}
-.cards{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:18px;padding:30px 6%;
-}
-.card{
- background:#12101d;border:1px solid #39234e;
- padding:25px;border-radius:16px;
-}
-.card h2{font-size:20px;margin-bottom:14px}
-.card p{color:#aaa;line-height:1.6;margin-bottom:20px}
-footer{text-align:center;padding:30px;color:#999}
-@media(max-width:800px){
- nav{display:none}
- .hero{padding:70px 7%}
- .cards{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:480px){
+:root{--bg:#09080e;--panel:#12101a;--line:#292333;--purple:#a66cff;--muted:#aaa3b5}
+body{background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0e0c14;border-right:1px solid var(--line);padding:27px 19px;display:flex;flex-direction:column}
+.logo{font-size:20px;font-weight:800;letter-spacing:.5px}
+.logo span{color:var(--purple)}
+.tag{font-size:10px;color:#827a91;letter-spacing:2px;margin-top:8px}
+.nav-title{font-size:10px;color:#746b82;letter-spacing:1.5px;margin:42px 10px 13px}
+.nav a{display:block;text-decoration:none;color:#aaa3b5;font-size:13px;padding:13px 14px;border-radius:9px;margin:5px 0}
+.nav a:hover,.nav a.active{background:#241934;color:white;border:1px solid #493260}
+.side-card{margin-top:auto;background:#191323;border:1px solid #39284b;padding:16px;border-radius:12px}
+.side-card b{font-size:12px}
+.side-card p{font-size:11px;color:#aaa0b8;line-height:1.7;margin-top:8px}
+.main{flex:1;padding:30px 5%;max-width:1500px;margin:auto;width:100%}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:48px}
+.status{font-size:11px;color:#b4a9c2}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7fe3a5;margin-right:7px}
+.user{border:1px solid var(--line);border-radius:30px;padding:10px 15px;font-size:11px;color:#d7c9e9}
+.hero{padding:30px 0}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#bd91ff;font-weight:bold}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.08;letter-spacing:-2px;margin:20px 0}
+h1 span{background:linear-gradient(90deg,#a66cff,#e0aaff,#858bff);background-clip:text;color:transparent}
+.description{max-width:570px;color:var(--muted);font-size:14px;line-height:1.9}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn{padding:13px 19px;border-radius:8px;font-weight:bold;font-size:12px;cursor:pointer}
+.primary{border:0;background:linear-gradient(100deg,#8845e8,#b06bff);color:white}
+.secondary{background:#17131e;border:1px solid #3b3049;color:white}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:38px 0 17px}
+.section-head h2{font-size:18px}
+.section-head span{font-size:10px;color:#8e849b;letter-spacing:1px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{background:linear-gradient(145deg,#181420,#100e16);border:1px solid #30273c;border-radius:14px;padding:23px;min-height:185px;transition:.2s}
+.card:hover{border-color:#8050ad;transform:translateY(-3px)}
+.symbol{font-size:25px;margin-bottom:21px}
+.card h3{font-size:15px;margin-bottom:10px}
+.card p{font-size:12px;color:#aaa1b5;line-height:1.8}
+.card .small{font-size:10px;color:#b78aff;margin-top:17px;letter-spacing:.5px}
+.premium{margin-top:28px;padding:25px;border-radius:15px;border:1px solid #553873;background:linear-gradient(110deg,#251532,#171222 65%,#21152d);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.premium h2{font-size:19px;margin:10px 0}
+.premium p{font-size:12px;color:#bcb0cb;line-height:1.8}
+.gift{font-size:35px}
+.premium button{background:#a66cff;color:white;border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
+.footer{border-top:1px solid var(--line);margin-top:48px;padding:22px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#827a8e;font-size:10px;line-height:1.8}
+.footer strong{color:#c5a0ff}
+#message{display:none;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#251832;border:1px solid #684391;border-radius:9px;padding:13px 18px;font-size:12px;z-index:5}
+@media(max-width:850px){.sidebar{width:190px}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+ .layout{display:block}
+ .sidebar{width:100%;padding:17px}
+ .nav-title,.side-card{display:none}
+ .nav{display:flex;overflow-x:auto;gap:5px;margin-top:15px}
+ .nav a{white-space:nowrap;padding:10px}
+ .main{padding:20px}
+ .topbar{margin-bottom:25px}
+ .hero{padding-top:12px}
  .cards{grid-template-columns:1fr}
+ .premium{align-items:flex-start}
 }
 </style>
 </head>
 <body>
-<header>
- <div class="logo">VOICE WITH PRIME</div>
- <nav>
-  <a href="#">Home</a>
-  <a href="#">Voice Cloning</a>
-  <a href="#">Live Chat</a>
-  <a href="#">Text to Speech</a>
+<div class="layout">
+
+<aside class="sidebar">
+ <div class="logo">VOICE <span>WITH PRIME</span></div>
+ <div class="tag">YOUR VOICE. YOUR AI.</div>
+
+ <div class="nav-title">WORKSPACE</div>
+ <nav class="nav">
+  <a class="active" href="#home">⌂ &nbsp; Dashboard</a>
+  <a href="#studio">◉ &nbsp; Voice Studio</a>
+  <a href="#studio">♫ &nbsp; Text to Speech</a>
+  <a href="#studio">✧ &nbsp; AI Voice Chat</a>
  </nav>
-</header>
 
-<section class="hero">
- <div>
-  <h1>VOICE WITH<br><span>PRIME</span></h1>
-  <p>Your Personal AI Voice Studio<br>Bangla & English Support</p>
-  <button onclick="alert('Welcome to Voice With Prime!')">
-   Get Started →
-  </button>
+ <div class="side-card">
+  <b>VOICE WITH PRIME</b>
+  <p>A new generation of voice technology. Made for creativity.</p>
  </div>
-</section>
+</aside>
 
-<section class="cards">
- <div class="card">
-  <h2>Live AI Voice Chat</h2>
-  <p>Talk with AI using your voice.</p>
-  <button>Start Chat</button>
+<main class="main" id="home">
+ <div class="topbar">
+  <div class="status"><span class="dot"></span>WELCOME TO YOUR WORKSPACE</div>
+  <div class="user">✦ &nbsp; PRIME USER</div>
  </div>
- <div class="card">
-  <h2>Voice Cloning</h2>
-  <p>Upload your own voice sample.</p>
-  <button>Clone Voice</button>
- </div>
- <div class="card">
-  <h2>Text to Speech</h2>
-  <p>Convert text into natural speech.</p>
-  <button>Generate Audio</button>
- </div>
- <div class="card">
-  <h2>Bangla & English</h2>
-  <p>Create speech in two languages.</p>
-  <button>Explore</button>
- </div>
-</section>
 
-<footer>
- © 2027 VOICE WITH PRIME · Made by TIKTOK zixun69x
-</footer>
+ <section class="hero">
+  <div class="eyebrow">THE FUTURE OF VOICE TECHNOLOGY</div>
+  <h1>Your Voice.<br><span>Your Intelligence.</span></h1>
+  <p class="description">
+   Experience a new way to interact with AI. Create your own voice identity,
+   generate natural speech and explore intelligent voice conversations
+   through one powerful workspace.
+  </p>
+  <div class="actions">
+   <a href="#studio"><button class="btn primary">Explore Workspace ↗</button></a>
+   <a href="#premium"><button class="btn secondary">Discover Prime</button></a>
+  </div>
+ </section>
+
+ <div class="section-head" id="studio">
+  <h2>Voice Workspace</h2>
+  <span>YOUR CREATIVE TOOLS</span>
+ </div>
+
+ <section class="cards">
+  <div class="card">
+   <div class="symbol">🎙️</div>
+   <h3>Voice Cloning</h3>
+   <p>Create your personal voice identity using your own recording or an audio file.</p>
+   <div class="small">VOICE IDENTITY</div>
+  </div>
+
+  <div class="card">
+   <div class="symbol">✦</div>
+   <h3>AI Voice Chat</h3>
+   <p>Experience intelligent conversations with a natural voice interface.</p>
+   <div class="small">LIVE CONVERSATION</div>
+  </div>
+
+  <div class="card">
+   <div class="symbol">♫</div>
+   <h3>Text to Speech</h3>
+   <p>Transform written words into spoken audio using your selected voice.</p>
+   <div class="small">VOICE GENERATION</div>
+  </div>
+ </section>
+
+ <section class="premium" id="premium">
+  <div>
+   <div class="eyebrow">✦ PRIME EXPERIENCE · 2027</div>
+   <h2>Unlock the power of your voice 🎁</h2>
+   <p>A workspace designed for your voice, your creativity and your ideas.</p>
+  </div>
+  <div class="gift">🎁</div>
+  <button onclick="document.getElementById('message').style.display='block';setTimeout(()=>document.getElementById('message').style.display='none',2500)">Explore Premium ↗</button>
+ </section>
+
+ <footer class="footer">
+  <div>© 2027 <strong>VOICE WITH PRIME</strong>. All rights reserved.</div>
+  <div>Made by <strong>TIKTOK zixun69x</strong> &nbsp; | &nbsp; Facebook: <strong>MDx ABU BAKKAR</strong></div>
+ </footer>
+</main>
+</div>
+<div id="message">Premium section selected.</div>
 </body>
 </html>
